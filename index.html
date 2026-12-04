@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | น.ส.อัจฉริตา เจริญพร - คณะโลจิสติกส์ มหาวิทยาลัยเกษตรศาสตร์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ku-green: #006633;          /* เขียวใบไม้ ม.เกษตรฯ */
+            --ku-emerald: #108A4E;        /* เขียวมรกต */
+            --ku-mint: #E6F4ED;           /* เขียวมิ้นต์อ่อน */
+            --ku-soft: #F6FBF8;           /* ขาวอมเขียวละมุน */
+            --gold-accent: #C59B27;       /* ทองอ่อนตัดขอบพอสวยงาม */
+            --text-dark: #1A2E22;
+            --text-muted: #526B5C;
+            --white: #FFFFFF;
+            --shadow-soft: 0 15px 35px -5px rgba(0, 102, 51, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--ku-soft);
+            color: var(--text-dark);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* พื้นหลังประกายวิบวับละมุนตา */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* แสงฟุ้งพาสเทลขยับช้าๆ ด้านหลัง */
+        .bg-aurora {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(95px);
+            z-index: -2;
+            opacity: 0.55;
+            animation: driftBg 10s ease-in-out infinite alternate;
+        }
+        .aurora-1 {
+            width: 450px;
+            height: 450px;
+            background: #BCEAD5;
+            top: -100px;
+            right: -80px;
+        }
+        .aurora-2 {
+            width: 380px;
+            height: 380px;
+            background: #E8F5E9;
+            bottom: 5%;
+            left: -90px;
+            animation-delay: 3s;
+        }
+
+        @keyframes driftBg {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-25px, 30px) scale(1.08); }
+        }
+
+        /* แถบเมนูนำทาง Glassmorphism */
+        header {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 102, 51, 0.15);
+            border-radius: 50px;
+            z-index: 1000;
+            padding: 0.6rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 102, 51, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .ku-nav-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: white;
+            border: 1.5px solid var(--ku-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 102, 51, 0.15);
+            flex-shrink: 0;
+        }
+
+        .ku-nav-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ku-green);
+            line-height: 1.2;
+        }
+
+        .logo-sub {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--ku-green);
+        }
+
+        .btn-github-nav {
+            background: linear-gradient(135deg, var(--ku-green), var(--ku-emerald));
+            color: white !important;
+            padding: 0.55rem 1.3rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 102, 51, 0.25);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-github-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 51, 0.38);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--ku-green);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ส่วนที่ 1: หน้าแรก (จัดวางตรงกลางทั้งหมด) */
+        .hero {
+            padding: 8.5rem 6% 4.5rem;
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeSlideUp 0.9s ease forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ตรามหาวิทยาลัยเกษตรศาสตร์ ววว.jpg อยู่ตรงกลางเด่นๆ */
+        .center-ku-emblem {
+            width: 145px;
+            height: 145px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            margin: 0 auto 1.4rem;
+            box-shadow: 0 15px 35px rgba(0, 102, 51, 0.2);
+            border: 3px solid var(--ku-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            animation: floatCrest 3.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatCrest {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-8px); }
+        }
+
+        .center-ku-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .ku-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: var(--ku-green);
+            padding: 0.45rem 1.3rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 102, 51, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 102, 51, 0.06);
+        }
+
+        .hero h1 {
+            font-size: 3.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
+            background: linear-gradient(120deg, #004D26 0%, #006633 40%, #1DB96B 50%, #006633 60%, #004D26 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineEmerald 4s linear infinite;
+        }
+
+        @keyframes shineEmerald {
+            to { background-position: 200% center; }
+        }
+
+        .hero h2 {
+            font-size: 1.35rem;
+            color: var(--ku-emerald);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 650px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ku-green), var(--ku-emerald));
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 102, 51, 0.25);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-25deg);
+            animation: btnShine 3.5s infinite;
+        }
+
+        @keyframes btnShine {
+            0%, 60% { left: -100%; }
+            100% { left: 160%; }
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 102, 51, 0.35);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--ku-green);
+            border: 1.5px solid var(--ku-green);
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--ku-mint);
+            transform: translateY(-3px);
+        }
+
+        /* หัวข้อแต่ละ Section */
+        section {
+            padding: 5.5rem 6%;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.2rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--ku-green);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* เอฟเฟกต์ค่อยๆ เลื่อนขึ้นเวลาสกรอลล์ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* การ์ดกระจกขาววิบวับ */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 102, 51, 0.12);
+            border-radius: 22px;
+            padding: 2.2rem;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.9), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .glass-card:hover::before {
+            left: 150%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--ku-emerald);
+            box-shadow: 0 22px 45px rgba(0, 102, 51, 0.16);
+        }
+
+        /* ส่วนที่ 2: แนะนำตัว */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card h3 {
+            color: var(--ku-green);
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid var(--ku-mint);
+            padding-bottom: 0.6rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(0, 102, 51, 0.15);
+            padding-bottom: 0.45rem;
+        }
+
+        .info-list li strong {
+            color: var(--text-dark);
+        }
+
+        .info-list li span {
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .sop-text {
+            color: var(--text-dark);
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+
+        .sop-text strong {
+            color: var(--ku-green);
+        }
+
+        /* ส่วนที่ 3: ผลงาน */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .work-card {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-banner {
+            height: 150px;
+            background: linear-gradient(135deg, var(--ku-green), var(--ku-emerald));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            color: white;
+            transition: transform 0.4s ease;
+        }
+
+        .work-card:hover .card-banner {
+            transform: scale(1.04);
+        }
+
+        .card-body {
+            padding: 1.8rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: var(--ku-mint);
+            color: var(--ku-green);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.3rem 0.85rem;
+            border-radius: 50px;
+            margin-bottom: 0.9rem;
+            width: fit-content;
+        }
+
+        .card-body h4 {
+            font-size: 1.18rem;
+            color: var(--text-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .card-link {
+            color: var(--ku-green);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.3s;
+        }
+
+        .card-link:hover {
+            gap: 11px;
+            color: var(--ku-emerald);
+        }
+
+        /* ส่วนที่ 4: กิจกรรม */
+        .timeline {
+            max-width: 820px;
+            margin: 0 auto;
+            border-left: 3px solid var(--ku-emerald);
+            padding-left: 2.2rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '✦';
+            position: absolute;
+            left: -3.08rem;
+            top: 1.3rem;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--ku-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            box-shadow: 0 0 0 5px var(--ku-mint);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            transform: rotate(90deg) scale(1.15);
+        }
+
+        .timeline-date {
+            color: var(--ku-emerald);
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.18rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ส่วนท้ายเว็บไซต์ (Footer) */
+        footer {
+            background: var(--ku-green);
+            color: white;
+            padding: 3.5rem 5% 2rem;
+            text-align: center;
+            border-top: 4px solid var(--gold-accent);
+        }
+
+        footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer p {
+            color: #D1E8DC;
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 0.65rem 1.4rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            color: #A3C9B5;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 1.5rem;
+        }
+
+        /* รองรับหน้าจอมือถือ */
+        @media (max-width: 850px) {
+            .menu-toggle {
+                display: block;
+            }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 115%;
+                left: 0;
+                width: 100%;
+                background: white;
+                border: 1px solid rgba(0, 102, 51, 0.2);
+                border-radius: 20px;
+                padding: 1.5rem;
+                gap: 1.2rem;
+                box-shadow: var(--shadow-soft);
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .hero {
+                padding-top: 7.5rem;
+            }
+            .center-ku-emblem {
+                width: 120px;
+                height: 120px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .info-list li {
+                flex-direction: column;
+                text-align: left;
+            }
+            .info-list li span {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- พื้นหลังประกายวิบวับละมุนตา -->
+    <canvas id="sparkle-canvas"></canvas>
+    <div class="bg-aurora aurora-1"></div>
+    <div class="bg-aurora aurora-2"></div>
+
+    <!-- แถบเมนูนำทาง -->
+    <header>
+        <a href="#home" class="logo-group">
+            <div class="ku-nav-logo">
+                <img src="ววว.jpg" alt="ตรามหาวิทยาลัยเกษตรศาสตร์">
+            </div>
+            <div>
+                <div class="logo-text">Atcharita.Portfolio</div>
+                <span class="logo-sub">มหาวิทยาลัยเกษตรศาสตร์</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="mobile-menu" aria-label="เปิดเมนู">☰</button>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#about">แนะนำตัว</a></li>
+                <li><a href="#works">ผลงาน</a></li>
+                <li><a href="#activities">กิจกรรม</a></li>
+                <li><a href="https://github.com/yourusername" target="_blank" class="btn-github-nav">GitHub ↗</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ส่วนที่ 1: หน้าแรก (จัดตรงกลางทั้งหมด) -->
+    <section id="home" class="hero">
+        <!-- ตรามหาวิทยาลัยเกษตรศาสตร์ (ววว.jpg) อยู่ตรงกลางเด่นๆ -->
+        <div class="center-ku-emblem" title="มหาวิทยาลัยเกษตรศาสตร์">
+            <img src="ววว.jpg" alt="ตรามหาวิทยาลัยเกษตรศาสตร์">
+        </div>
+
+        <div class="ku-badge">
+            <span>🌿 TCAS Portfolio • มหาวิทยาลัยเกษตรศาสตร์</span>
+        </div>
+
+        <h1>น.ส.อัจฉริตา เจริญพร</h1>
+        <h2>คณะโลจิสติกส์ สาขาการส่งออกทางบก</h2>
+        <p>
+            นักเรียนแผนการเรียนวิทยาศาสตร์-คณิตศาสตร์ โรงเรียนธัญรัตน์ 
+            มุ่งมั่นนำทักษะการวิเคราะห์เชิงระบบและเทคโนโลยีมาประยุกต์ใช้ 
+            เพื่อยกระดับการจัดการห่วงโซ่อุปทานและการส่งออกทางบกของประเทศไทย
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#works" class="btn-primary">ดูผลงานและโครงงาน ✨</a>
+            <a href="https://github.com/yourusername" target="_blank" class="btn-outline">เปิดดู GitHub</a>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 2: แนะนำตัว -->
+    <section id="about" class="reveal">
+        <div class="section-title">
+            <h2>ข้อมูลส่วนตัวและเป้าหมายการศึกษา</h2>
+            <p>พื้นฐานทางวิชาการและแรงบันดาลใจสู่รั้วนนทรี คณะโลจิสติกส์</p>
+        </div>
+        <div class="about-grid">
+            <div class="glass-card">
+                <h3>📋 ประวัติส่วนตัวและการศึกษา</h3>
+                <ul class="info-list">
+                    <li><strong>ชื่อ-นามสกุล:</strong> <span>นางสาวอัจฉริตา เจริญพร</span></li>
+                    <li><strong>สถานศึกษา:</strong> <span>โรงเรียนธัญรัตน์ จ.ปทุมธานี</span></li>
+                    <li><strong>แผนการเรียน:</strong> <span>วิทยาศาสตร์ - คณิตศาสตร์</span></li>
+                    <li><strong>GPAX (5 เทอม):</strong> <span>3.85 (แก้ไขได้)</span></li>
+                    <li><strong>คณะที่สมัคร:</strong> <span>คณะโลจิสติกส์</span></li>
+                    <li><strong>สาขาวิชา:</strong> <span>การส่งออกทางบก</span></li>
+                    <li><strong>มหาวิทยาลัย:</strong> <span>มหาวิทยาลัยเกษตรศาสตร์</span></li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <h3>✨ เหตุผลที่เลือกศึกษาต่อ (Statement of Purpose)</h3>
+                <p class="sop-text">
+                    พื้นฐานจากแผนการเรียนวิทยาศาสตร์-คณิตศาสตร์ หล่อหลอมให้ดิฉันมีทักษะการคิดวิเคราะห์เชิงตรรกะ การคำนวณ และการวางแผนอย่างเป็นระบบ ซึ่งเป็นหัวใจสำคัญของงานด้านโลจิสติกส์
+                    <br><br>
+                    ดิฉันเล็งเห็นว่าประเทศไทยเป็นศูนย์กลางการเชื่อมต่อทางบกที่สำคัญในภูมิภาคอาเซียน การเข้าศึกษาใน <strong>คณะโลจิสติกส์ สาขาการส่งออกทางบก มหาวิทยาลัยเกษตรศาสตร์</strong> จะช่วยพัฒนาให้ดิฉันมีความเชี่ยวชาญด้านพิธีการศุลกากร การจัดการห่วงโซ่อุปทาน และการวางแผนเส้นทางขนส่งข้ามพรมแดน เพื่อเติบโตเป็นบุคลากรคุณภาพที่ขับเคลื่อนเศรษฐกิจการส่งออกของประเทศต่อไป
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 3: ผลงาน -->
+    <section id="works" class="reveal">
+        <div class="section-title">
+            <h2>ผลงานและโครงงานเด่น</h2>
+            <p>การประยุกต์ใช้ความรู้ด้านวิทย์-คณิต และเทคโนโลยี เพื่อแก้ปัญหาเชิงระบบ</p>
+        </div>
+        <div class="cards-grid">
+            <div class="glass-card work-card">
+                <div class="card-banner">🚛</div>
+                <div class="card-body">
+                    <span class="card-tag">โครงงานคณิตศาสตร์ประยุกต์</span>
+                    <h4>แบบจำลองการหาเส้นทางขนส่งที่สั้นที่สุด</h4>
+                    <p>ประยุกต์ใช้ทฤษฎีกราฟ (Graph Theory) วิเคราะห์เส้นทางและคำนวณต้นทุนเชื้อเพลิง เพื่อเพิ่มประสิทธิภาพการกระจายสินค้าทางบก</p>
+                    <a href="https://github.com/yourusername/route-optimization" target="_blank" class="card-link">ดูรายละเอียดบน GitHub ➔</a>
+                </div>
+            </div>
+
+            <div class="glass-card work-card">
+                <div class="card-banner">📦</div>
+                <div class="card-body">
+                    <span class="card-tag">นวัตกรรมและเทคโนโลยี</span>
+                    <h4>ระบบจัดการคลังสินค้าขนาดเล็กอัจฉริยะ</h4>
+                    <p>ออกแบบฐานข้อมูลและระบบแจ้งเตือนสต็อกสินค้าเข้า-ออก ช่วยลดความผิดพลาดในการนับจำนวนสินค้าและเร่งความเร็วในการเตรียมส่งออก</p>
+                    <a href="https://github.com/yourusername/inventory-system" target="_blank" class="card-link">ดูรายละเอียดบน GitHub ➔</a>
+                </div>
+            </div>
+
+            <div class="glass-card work-card">
+                <div class="card-banner">🏆</div>
+                <div class="card-body">
+                    <span class="card-tag">การแข่งขันทักษะวิชาการ</span>
+                    <h4>รางวัลเหรียญทอง การแข่งขันคิดเลขเร็วและสถิติ</h4>
+                    <p>ตัวแทนโรงเรียนธัญรัตน์เข้าร่วมการแข่งขันทักษะทางคณิตศาสตร์และการวิเคราะห์ข้อมูลเชิงสถิติ ระดับเขตพื้นที่การศึกษามัธยมศึกษา</p>
+                    <a href="https://github.com/yourusername/certificates" target="_blank" class="card-link">ดูเกียรติบัตรและผลงาน ➔</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 4: กิจกรรม -->
+    <section id="activities" class="reveal">
+        <div class="section-title">
+            <h2>กิจกรรมและประสบการณ์</h2>
+            <p>การพัฒนาทักษะความเป็นผู้นำ การทำงานเป็นทีม และจิตสาธารณะ</p>
+        </div>
+        <div class="timeline">
+            <div class="glass-card timeline-item">
+                <div class="timeline-date">ปีการศึกษา 2568</div>
+                <h4>ค่ายเปิดบ้านวิชาการคณะโลจิสติกส์ (Logistics Open House)</h4>
+                <p>เข้าร่วมกิจกรรมจำลองสถานการณ์การจัดการห่วงโซ่อุปทาน (Supply Chain Simulation) และเรียนรู้ขั้นตอนการส่งออกสินค้าผ่านด่านศุลกากรทางบก</p>
+            </div>
+
+            <div class="glass-card timeline-item">
+                <div class="timeline-date">ปีการศึกษา 2568</div>
+                <h4>คณะกรรมการสภานักเรียน ฝ่ายวิชาการและวางแผน</h4>
+                <p>วางแผนตารางกิจกรรมและบริหารจัดการทรัพยากรในงานกีฬาสีและงานสัปดาห์วิทยาศาสตร์ของโรงเรียนธัญรัตน์ ฝึกทักษะการประสานงานและการแก้ปัญหาเฉพาะหน้า</p>
+            </div>
+
+            <div class="glass-card timeline-item">
+                <div class="timeline-date">ปีการศึกษา 2567</div>
+                <h4>โครงการจิตอาสาพัฒนาชุมชนและคัดแยกขยะรีไซเคิล</h4>
+                <p>ร่วมออกแบบระบบจุดรวบรวมและเส้นทางขนย้ายขยะรีไซเคิลภายในโรงเรียนและชุมชนใกล้เคียง เพื่อสร้างจิตสำนึกด้านสิ่งแวดล้อมและโลจิสติกส์สีเขียว (Green Logistics)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer>
+        <h3>ช่องทางการติดต่อ</h3>
+        <p>ยินดีรับคำแนะนำและพร้อมสำหรับการสัมภาษณ์เพื่อเข้าศึกษาต่อในมหาวิทยาลัยเกษตรศาสตร์ค่ะ</p>
+        <div class="contact-links">
+            <a href="mailto:atcharita.charoen@example.com" class="contact-item">✉️ atcharita.charoen@example.com</a>
+            <a href="https://github.com/yourusername" target="_blank" class="contact-item">💻 GitHub Profile</a>
+            <span class="contact-item">📍 ปทุมธานี, ประเทศไทย</span>
+        </div>
+        <div class="copyright">
+            © 2026 น.ส.อัจฉริตา เจริญพร | มหาวิทยาลัยเกษตรศาสตร์ คณะโลจิสติกส์ สาขาการส่งออกทางบก
+        </div>
+    </footer>
+
+    <!-- JavaScript สำหรับประกายวิบวับ, เอฟเฟกต์เลื่อนหน้าจอ และเมนูมือถือ -->
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        menuToggle.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        document.querySelectorAll('#nav-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+
+        function revealSections() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', revealSections);
+        revealSections();
+
+        const canvas = document.getElementById('sparkle-canvas');
+        const ctx = canvas.getContext('2d');
+        let sparkles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class LightSparkle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 4.5 + 2;
+                this.speedY = -(Math.random() * 0.35 + 0.1);
+                this.speedX = (Math.random() - 0.5) * 0.25;
+                this.alpha = Math.random() * 0.6 + 0.1;
+                this.alphaChange = (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1);
+                this.color = Math.random() > 0.35 ? '16, 138, 78' : '197, 155, 39';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.alpha += this.alphaChange;
+
+                if (this.alpha <= 0.1 || this.alpha >= 0.75) {
+                    this.alphaChange *= -1;
+                }
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size);
+                ctx.quadraticCurveTo(0, 0, this.size, 0);
+                ctx.quadraticCurveTo(0, 0, 0, this.size);
+                ctx.quadraticCurveTo(0, 0, -this.size, 0);
+                ctx.quadraticCurveTo(0, 0, 0, -this.size);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 45; i++) {
+            sparkles.push(new LightSparkle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            sparkles.forEach(s => {
+                s.update();
+                s.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
